@@ -93,3 +93,12 @@ Returns a [user object](#cuser-object) if successful. Returns an error if unsucc
 
 ***
 
+# Listings
+
+Endpoints for the `Listings` resource:
+
+* ### [Retrieve All Listings](#retrieve-all-listings) - `GET /api/listings`
+* ### [Retrieve a Single Listing](#retrieve-a-single-listing) - `GET /api/listings/:id`
+* ### [Book a Listing](#book-a-listing) - `GET /api/bookings/:id`
+
+***
