@@ -164,3 +164,18 @@ Schema for PostgresQL using Sequelize ORM
 
 - Sequelize `belongsToMany` `Users` through 'UserInterestSizes'
 - Sequelize `belongsToMany` `Listings` association
+
+## `Bike Rating`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `userId`          | integer     | not null, foreign key     |
+| `bookingId`       | integer     | not null, foreign key     |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- `userId` references `Users` table
+- `sizeId` references `Bookings` table
+- Sequelize `hasMany` `Users` association
+- Sequelize `belongsToMany` `Bookings` association
