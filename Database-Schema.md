@@ -41,3 +41,72 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `hasOne` `Listings` association
 - Sequelize `hasOne` `Users` association
 
+## `Listing`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `typeId`          | integer     | not null, foreign key     |
+| `sizeId`          | integer     | not null, foreign key     |
+| `brand`           | string(50)  | not null                  |
+| `model`           | string(50)  | not null                  |
+| `pricePerDay`     | integer     | not null                  |
+| `pricePerWeek`    | integer     | not null                  |
+| `isAvailable`     | boolean     | not null                  |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- `typeId` references `BikeTypes` table
+- `sizeId` references `BikeSizes` table
+- Sequelize `hasMany` `BikeTypes` association
+- Sequelize `hasMany` `BikeSizes` association
+
+## `UserProfilePicture`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `profilePictureId`| integer     | not null, foreign key     |
+| `userId`          | integer     | not null, foreign key     |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- `profilePictureId` references `ProfilePictures` table
+- `userId` references `Users` table
+- Sequelize `hasMany` `ProfilePictures` association
+- Sequelize `hasMany` `Users` association
+
+## `ProfilePicture`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- Sequelize `belongsToOne` `Users` through 'UserProfilePictures'
+
+## `ListingBikePicture`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `bikePictureId`   | integer     | not null, foreign key     |
+| `lisingId`        | integer     | not null, foreign key     |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- `bikePictureId` references `BikePictures` table
+- `listingId` references `Listings` table
+- Sequelize `hasMany` `BikePictures` association
+- Sequelize `hasMany` `Listings` association
+
+## `BikePicture`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- Sequelize `belongsToOne` `Listings` through 'ListingBikePictures'
