@@ -7,11 +7,11 @@ Schema for PostgresQL using Sequelize ORM
 | `id`              | integer     | not null, primary key     |
 | `email`           | varchar(200)| not null, unique          |
 | `hashedPassword`  | varchar(20) | not null                  |
-| `streetAddress1`  | string(256) | not null     |
-| `streetAddress2`  | string(256) | not null     |
-| `city`  | string(256) | not null     |
-| `state`  | string(2) | not null     |
-| `zip`  | integer(5) | not null     |
+| `streetAddress1`  | varchar(256) | not null     |
+| `streetAddress2`  | varchar(256) | not null     |
+| `city`            | varchar(256) | not null     |
+| `state`           | varchar(2)   | not null     |
+| `zip`             | integer(5)  | not null     |
 | `createdAt`       | datetime    | not null                  |
 | `updatedAt`       | datetime    | not null                  |
 
@@ -30,7 +30,7 @@ Schema for PostgresQL using Sequelize ORM
 | `userId`          | integer     | not null, foreign key     |
 | `startDay`        | datetime    | not null                  |
 | `endDay`          | datetime    | not null                  |
-| `status`          | string(50)  | not null                  |
+| `status`          | varchar(50)  | not null                  |
 | `duration`        | integer     | not null                  |
 | `zip`             | integer(5)  | not null                  |
 | `createdAt`       | datetime    | not null                  |
@@ -48,8 +48,8 @@ Schema for PostgresQL using Sequelize ORM
 | `id`              | integer     | not null, primary key     |
 | `typeId`          | integer     | not null, foreign key     |
 | `sizeId`          | integer     | not null, foreign key     |
-| `brand`           | string(50)  | not null                  |
-| `model`           | string(50)  | not null                  |
+| `brand`           | varchar(50)  | not null                  |
+| `model`           | varchar(50)  | not null                  |
 | `pricePerDay`     | integer     | not null                  |
 | `pricePerWeek`    | integer     | not null                  |
 | `isAvailable`     | boolean     | not null                  |
@@ -110,3 +110,57 @@ Schema for PostgresQL using Sequelize ORM
 | `updatedAt`       | datetime    | not null                  |
 
 - Sequelize `belongsToOne` `Listings` through 'ListingBikePictures'
+
+## `UserIterestTypes`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `userId`          | integer     | not null, foreign key     |
+| `typeId`          | integer     | not null, foreign key     |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- `userId` references `Users` table
+- `typeId` references `BikeTypes` table
+- Sequelize `belongsToMany` `Users` association
+- Sequelize `hasMany` `BikeTypes` association
+
+## `BikeTypes`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `name`            | varchar(20) | not null                  |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- Sequelize `belongsToMany` `Users` through 'UserInterestTypes'
+- Sequelize `belongsToMany` `Listings` association
+
+## `UserIterestSizes`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `userId`          | integer     | not null, foreign key     |
+| `sizeId`          | integer     | not null, foreign key     |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- `userId` references `Users` table
+- `sizeId` references `BikeSizes` table
+- Sequelize `belongsToMany` `Users` association
+- Sequelize `hasMany` `BikeSizes` association
+
+## `BikeTypes`
+
+| column name       | data type   | details                   |
+|:------------------|:-----------:|:--------------------------|
+| `id`              | integer     | not null, primary key     |
+| `size`            | varchar(20) | not null                  |
+| `createdAt`       | datetime    | not null                  |
+| `updatedAt`       | datetime    | not null                  |
+
+- Sequelize `belongsToMany` `Users` through 'UserInterestSizes'
+- Sequelize `belongsToMany` `Listings` association
