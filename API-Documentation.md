@@ -219,18 +219,60 @@ Returns an array of [booking objects](#booking-object) if successful. Returns an
 
 ***
 
-## Retrieve Single Listing
+## Retrieve a Single Booking
 
-`GET /api/listings/:id`
+`GET /api/bookings/:id`
 
 **Path Parameters**
 
-| Parameter      | Type   | Description               | Notes |
-|:---------------|:------:|:-------------------------:|:------:|
-| `id`   | `ID` | `id` of the listing to retrieve| required |    
+| Parameter      | Type   | Description                    | Notes    |
+|:---------------|:------:|:------------------------------:|:--------:|
+| `id`           | `ID`   | `id` of the booking to retrieve| required |    
 
 **Returns**
 
-Returns a [listing object](#listing-object) if successful. Returns an error if unsuccessful.
+Returns a [booking object](#booking-object) if successful. Returns an error if unsuccessful.
+
+***
+
+## Create a Booking
+
+`POST /api/listings/:id/bookings`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description                    | Notes    |
+|:---------------|:------:|:------------------------------:|:--------:|
+| `id`           | `ID`   | `id` of the listing to book| required |    
+
+**Returns**
+
+Returns a [booking object](#booking-object) if successful. Returns an error if unsuccessful.
+
+***
+
+## Edit a Booking
+
+`PUT /api/bookings/:id`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description                    | Notes    |
+|:---------------|:------:|:------------------------------:|:--------:|
+| `id`           | `ID`   | `id` of the booking to edit    | required |    
+
+**Returns**
+
+Returns a [booking object](#booking-object) if successful. Returns an error if unsuccessful.
+
+***
+
+## Delete a Booking
+
+`DELETE /api/bookings/:id`
+
+**Returns**
+
+Returns a success message if successful. Returns an error if unsuccessful.
 
 ***
