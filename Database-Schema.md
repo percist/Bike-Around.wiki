@@ -7,6 +7,8 @@ Schema for PostgresQL using Sequelize ORM
 | `id`              | integer     | not null, primary key     |
 | `email`           | varchar(200)| not null, unique          |
 | `hashedPassword`  | varchar(20) | not null                  |
+| `firstName`       | varchar(50) | not null                  |
+| `lastName`        | varchar(50) | not null                  |
 | `streetAddress1`  | varchar(256) | not null     |
 | `streetAddress2`  | varchar(256) | not null     |
 | `city`            | varchar(256) | not null     |
