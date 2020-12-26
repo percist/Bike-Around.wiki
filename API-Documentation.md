@@ -348,7 +348,10 @@ Returns a success message if successful. Returns an error if unsuccessful.
       "userId": 5,
       "review": "A little outdated but in great shape.",
       "stars": 6,
-    },
+    }
+  ]
+}
+```
 
 ### Booking Object
 
@@ -358,7 +361,7 @@ Returns a success message if successful. Returns an error if unsuccessful.
   "listingId": 3,
   "startDay": "2020-10-18",
   "endDay": "2020-10-19",
-  "status": pending,
+  "status": "pending",
   "duration": 2,
   "createdAt": "2020-10-18T20:26:34.256Z",
   "updatedAt": "2020-10-18T20:26:34.256Z",
