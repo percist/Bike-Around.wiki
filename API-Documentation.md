@@ -276,3 +276,90 @@ Returns a [booking object](#booking-object) if successful. Returns an error if u
 Returns a success message if successful. Returns an error if unsuccessful.
 
 ***
+
+---
+
+## Objects
+
+### Current User Object
+
+```json
+{
+  "id": 1,
+  "username": "zagreus",
+  "email": "zagreus@bluebird.com"
+}
+```
+
+### User Object
+
+```json
+{
+  "id": 1,
+  "username": "zagreus"
+}
+```
+
+### Success Message
+
+```json
+{
+  "message": "success"
+}
+```
+
+### Listing Object
+
+```json
+{
+  "id": 41,
+  "brand": "Trek",
+  "model": "Fuel EX",
+  "createdAt": "2020-10-18T20:26:34.256Z",
+  "updatedAt": "2020-10-18T20:26:34.256Z",
+  "pricePerDay": 5000,
+  "pricePerWeek": 15000,
+  "isAvailable": true,
+  "type": {
+    "id": 1,
+    "name": "Mountain",
+  },
+  "size": {
+    "id": 6,
+    "name": "Medium",
+  },
+  "listingBikePicture": [
+    {
+      "bikePictureId": 1,
+    },
+    {
+      "bikePictureId": 3,
+    }
+  ],
+  "reviews": [
+    {
+      "ratingId": 1,
+      "userId": 4,
+      "review": "Great bike with lots of upgrades!",
+      "stars": 10,
+    },
+    {
+      "ratingId": 2,
+      "userId": 5,
+      "review": "A little outdated but in great shape.",
+      "stars": 6,
+    },
+
+### Booking Object
+
+```json
+{
+  "id": 844,
+  "listingId": 3,
+  "startDay": "2020-10-18",
+  "endDay": "2020-10-19",
+  "status": pending,
+  "duration": 2,
+  "createdAt": "2020-10-18T20:26:34.256Z",
+  "updatedAt": "2020-10-18T20:26:34.256Z",
+```
