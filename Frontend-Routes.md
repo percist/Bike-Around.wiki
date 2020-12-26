@@ -25,15 +25,16 @@ Navigation bar, upcoming booking list, update upcoming bookings, list of previou
 ### API Routes Used
 
 * `GET /api/users/:id`
-* `GET /api/listings`
 * `GET /api/bookings`
 * `GET /api/bookings/:id`
-* `DELETE /api/bookings/:id`
 * `PUT /api/bookings/:id`
+* `DELETE /api/bookings/:id`
+* `GET /api/listings`
 * `GET /api/listings/:id`
 * `POST /api/listings/:id/reviews`
 * `PUT /api/listings/:id/reviews`
 * `DELETE /api/listings/:id/reviews`
+* `DELETE /api/session`
 
 ## `/listings/:id`
 
@@ -56,7 +57,7 @@ Navigation bar, booking form
 
 ### API Routes Used
 
-* `POST /api/bookings`
+* `POST /api/listings/:id/bookings`
 
 ## `/bookings/:id`
 
@@ -66,5 +67,5 @@ Navigation bar, booking form
 
 ### API Routes Used
 
-* `PUT /api/bookings`
-* `DELETE /api/bookings`
+* `PUT /api/bookings/:id`
+* `DELETE /api/bookings/:id`
