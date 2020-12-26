@@ -172,6 +172,8 @@ Schema for PostgresQL using Sequelize ORM
 | `id`              | integer     | not null, primary key     |
 | `userId`          | integer     | not null, foreign key     |
 | `bookingId`       | integer     | not null, foreign key     |
+| `review`          | text        | not null                  |
+| `stars`           | integer     | not null                  |
 | `createdAt`       | datetime    | not null                  |
 | `updatedAt`       | datetime    | not null                  |
 
