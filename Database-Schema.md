@@ -41,7 +41,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `hasOne` `Listings` association
 - Sequelize `hasOne` `Users` association
 
-## `Listing`
+## `Listings`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -61,7 +61,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `hasMany` `BikeTypes` association
 - Sequelize `hasMany` `BikeSizes` association
 
-## `UserProfilePicture`
+## `User Profile Pictures`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -76,7 +76,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `hasMany` `ProfilePictures` association
 - Sequelize `hasMany` `Users` association
 
-## `ProfilePicture`
+## `Profile Pictures`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -86,7 +86,7 @@ Schema for PostgresQL using Sequelize ORM
 
 - Sequelize `belongsToOne` `Users` through 'UserProfilePictures'
 
-## `ListingBikePicture`
+## `Listing Bike Pictures`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -101,7 +101,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `hasMany` `BikePictures` association
 - Sequelize `hasMany` `Listings` association
 
-## `BikePicture`
+## `Bike Pictures`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -111,7 +111,7 @@ Schema for PostgresQL using Sequelize ORM
 
 - Sequelize `belongsToOne` `Listings` through 'ListingBikePictures'
 
-## `UserIterestTypes`
+## `User Iterest Types`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -126,7 +126,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `belongsToMany` `Users` association
 - Sequelize `hasMany` `BikeTypes` association
 
-## `BikeTypes`
+## `Bike Types`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -138,7 +138,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `belongsToMany` `Users` through 'UserInterestTypes'
 - Sequelize `belongsToMany` `Listings` association
 
-## `UserIterestSizes`
+## `User Interest Sizes`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -153,7 +153,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `belongsToMany` `Users` association
 - Sequelize `hasMany` `BikeSizes` association
 
-## `BikeSizes`
+## `Bike Sizes`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -165,7 +165,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `belongsToMany` `Users` through 'UserInterestSizes'
 - Sequelize `belongsToMany` `Listings` association
 
-## `Bike Rating`
+## `Bike Ratings`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
