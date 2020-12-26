@@ -153,7 +153,7 @@ Schema for PostgresQL using Sequelize ORM
 - Sequelize `belongsToMany` `Users` association
 - Sequelize `hasMany` `BikeSizes` association
 
-## `BikeTypes`
+## `BikeSizes`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
