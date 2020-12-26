@@ -3,6 +3,9 @@ The Bike Around API is organized around REST. This API has predictable resource-
 API routes are not user-facing and should only be used by developers.
 
 * [Users](#users)
+* [Listings](#listings)
+* [Reviews](#reviews)
+* [Bookings](#bookings)
 
 ***
 
@@ -89,7 +92,7 @@ Returns a success message successful and removes an HTTP-only auth cookie. Retur
 
 **Returns**
 
-Returns a [user object](#cuser-object) if successful. Returns an error if unsuccessful.
+Returns a [user object](#user-object) if successful. Returns an error if unsuccessful.
 
 ***
 
@@ -100,5 +103,134 @@ Endpoints for the `Listings` resource:
 * ### [Retrieve All Listings](#retrieve-all-listings) - `GET /api/listings`
 * ### [Retrieve a Single Listing](#retrieve-a-single-listing) - `GET /api/listings/:id`
 * ### [Book a Listing](#book-a-listing) - `GET /api/bookings/:id`
+
+***
+
+## Retrieve All Listings
+
+Retrieves all listings
+
+`GET /api/listings`
+
+**Query Parameters**
+
+| Parameter      | Type   | Description               | Notes |
+|:---------------|:------:|:-------------------------:|:------:|
+| `limit`   | `integer` | `limit` of how many listings can be retrieved at one time | optional, default of 20, max of 100|    
+| `location`   | `string` | `location` of listings | optional|   
+
+TODO - additional query parameters
+
+**Returns**
+
+Returns an array of [listing objects](#listing-object) if successful. Returns an error if unsuccessful.
+
+***
+
+## Retrieve Single Listing
+
+`GET /api/listings/:id`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description               | Notes |
+|:---------------|:------:|:-------------------------:|:------:|
+| `id`   | `ID` | `id` of the listing to retrieve| required |    
+
+**Returns**
+
+Returns a [listing object](#listing-object) if successful. Returns an error if unsuccessful.
+
+***
+
+# Reviews
+
+Endpoints for the `Reviews` resource:
+
+* ### [Create a Review](#create-a-review) - `POST /api/listings/:id/reviews`
+* ### [Edit a Review](#edit-a-review) - `PUT /api/listings/:id/reviews`
+* ### [Delete a Review](#delete-a-review) - `DELETE /api/listings/:id/reviews`
+
+***
+
+## Create a Review
+
+`POST /api/listings/:id/reviews`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description               | Notes |
+|:---------------|:------:|:-------------------------:|:------:|
+| `id`   | `ID` | `id` of the listing to review| required |    
+
+**Returns**
+
+Returns the listing reviewed as a [listing object](#listing-object) if successful. Returns an error if unsuccessful.
+
+***
+
+## Edit a Review
+
+`PUT /api/listings/:id/reviews`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description               | Notes |
+|:---------------|:------:|:-------------------------:|:------:|
+| `id`   | `ID` | `id` of the listing to review| required |    
+
+**Returns**
+
+Returns the listing reviewed as a [listing object](#listing-object) if successful. Returns an error if unsuccessful.
+
+***
+
+## Delete a Review
+
+`DELETE /api/listings/:id/reviews`
+
+**Returns**
+
+Returns a success message successful and removes an HTTP-only auth cookie. Returns an error if unsuccessful.
+
+***
+
+# Bookings
+
+Endpoints for the `Bookings` resource:
+
+* ### [Retrieve All Bookings](#retrieve-all-bookings) - `GET /api/bookings`
+* ### [Retrieve a Single Booking](#retrieve-a-single-booking) - `GET /api/bookings/:id`
+* ### [Create a Booking](#create-a-booking) - `POST /api/listings/:id/bookings`
+* ### [Edit a Booking](#edit-a-booking) - `PUT /api/bookings/:id`
+* ### [Delete a Booking](#delete-a-booking) - `DELETE /api/bookings/:id
+
+***
+
+## Retrieve All Bookings
+
+Retrieves all bookings
+
+`GET /api/bookings`  
+
+**Returns**
+
+Returns an array of [booking objects](#booking-object) if successful. Returns an error if unsuccessful.
+
+***
+
+## Retrieve Single Listing
+
+`GET /api/listings/:id`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description               | Notes |
+|:---------------|:------:|:-------------------------:|:------:|
+| `id`   | `ID` | `id` of the listing to retrieve| required |    
+
+**Returns**
+
+Returns a [listing object](#listing-object) if successful. Returns an error if unsuccessful.
 
 ***
