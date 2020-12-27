@@ -44,15 +44,15 @@ As an **unauthorized user**, I want to **be able to sign up for the website via 
 - What information will the user enter to signup?
   - The user will need to enter first and last name, unique email, and address to register.
 - Will the password be confirmed during signup?
-  - TODO
+  - yes
 - What routes should be used for signup?
   - `/signup`
 - Where should the user be redirected after signup?
   - The user will be redirected to `/` home.
 - What happens if the user with the username or email already exists?
-  - The user will receive an error message TODO
+  - The user will receive an error message `username must be unique`
 - What happens if the user enters the wrong password confirmation?
-  - The user will receive an error message TODO
+  - The user will receive an error message `passwords must match`
 
 ### Acceptance Criteria
 
