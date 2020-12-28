@@ -51,7 +51,8 @@ Creates a new user
 | Parameter      | Type   | Description               | Notes |
 |:---------------|:------:|:-------------------------:|:------:|
 | `username`   | `string` | desired `username`  of the new user  | required |    
-| `email`   | `string` | desired `email`  of the new user  | required, unique |    
+| `email`   | `string` | desired `email`  of the new user  | required, unique | 
+| `phoneNumber`   | `string` | `phoneNumber`  of the new user  | required |    
 | `firstName`   | `string` | `firstName`  of the new user  | required |    
 | `lastName`   | `string` | `lastName`  of the new user  | required |    
 | `address1`   | `string` | `address1`  of the new user  | required |    
@@ -320,6 +321,8 @@ Returns a success message if successful. Returns an error if unsuccessful.
   "pricePerDay": 5000,
   "pricePerWeek": 15000,
   "isAvailable": true,
+  "latitude": 51.505,
+  "longitude": -0.09,
   "type": {
     "id": 1,
     "name": "Mountain",
@@ -330,10 +333,10 @@ Returns a success message if successful. Returns an error if unsuccessful.
   },
   "listingBikePicture": [
     {
-      "bikePictureId": 1,
+      "PictureId": 1,
     },
     {
-      "bikePictureId": 3,
+      "PictureId": 3,
     }
   ],
   "reviews": [
