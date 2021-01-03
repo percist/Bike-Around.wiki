@@ -12,36 +12,29 @@ Minimum Viable Product Feature List
 
 ## 3. Dashboard and Profile
 
-* Logged in users can customize their account
-  * Profile picture
-  * Style of Bicycle Riding
-  * Size of Bicycle
+* Logged in users can verify they are logged in
 * Logged in users can see a history of their bookings
+
+## 3. Listings
+
+* All users can browse listings
+* All users can use a search bar to filter listings displayed
+* Logged in users can check availability of a listing for specific dates
 
 ## 4. Bookings
 
-* Logged in users can browse bookings based on different criteria
-  * Date or Date Range available
-  * Size of bicycle
-  * Type of bicycle
-  * Location of bicycle
-* Logged in users can process a booking
+* Logged in users can browse their bookings
+  * Completed
+  * Upcoming
+  * Canceled
+* Logged in users can update or cancel an existing booking
+* Logged in users can create a new booking
 
-## 5. Reviews
-
-* Logged in users can review their bookings after completion
-* Reviews are available on each booking
-* Aggregate review score calculated and available on each booking
-
-## 6. Production README
+## 5. Production README
 
 * Brief explanation of what the app is and does
-* How to start development environment
+* How to start the development environment
 * Technologies used
 * Link to live site
 * Link to Wiki docs
 * Discussion of features
-
-## 7. Additional Features
-
-* Add accessories for a booking
