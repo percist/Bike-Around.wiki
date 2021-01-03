@@ -4,7 +4,6 @@ API routes are not user-facing and should only be used by developers.
 
 * [Users](#users)
 * [Listings](#listings)
-* [Reviews](#reviews)
 * [Bookings](#bookings)
 
 ***
@@ -13,10 +12,33 @@ API routes are not user-facing and should only be used by developers.
 
 Endpoints for the `Users` resource:
 
-* ### [Log In](#log-in) - `POST /api/session`
 * ### [Sign Up](#sign-up) - `POST /api/users`
+* ### [Log In](#log-in) - `POST /api/session`
 * ### [Log Out](#log-out) - `DELETE /api/session`
-* ### [Retrieve Single User](#retrieve-single-user) - `GET /api/users/:id`
+
+***
+
+## Sign Up
+
+Creates a new user
+
+`POST /api/users`
+
+**Body Parameters**
+
+| Parameter      | Type   | Description               | Notes |
+|:---------------|:------:|:-------------------------:|:------:|
+| `username`   | `string` | desired `username`  of the new user  | required |    
+| `email`   | `string` | desired `email`  of the new user  | required, unique | 
+| `firstName`   | `string` | `firstName`  of the new user  | required |    
+| `lastName`   | `string` | `lastName`  of the new user  | required |    
+| `zip`   | `integer` | `zip`  of the new user  | required |    
+| `password`   | `string` | `password`  of the new user  | required |    
+| `confirmPassword`   | `string` | `password` of the new user| required, same as `password` |    
+
+**Returns**
+
+Returns a [current user object](#current-user-object) if successful and sets an HTTP-only auth cookie. Returns an error if unsuccessful.
 
 ***
 
@@ -39,36 +61,6 @@ Returns a [current user object](#current-user-object) if successful and sets an 
 
 ***
 
-
-## Sign Up
-
-Creates a new user
-
-`POST /api/users`
-
-**Body Parameters**
-
-| Parameter      | Type   | Description               | Notes |
-|:---------------|:------:|:-------------------------:|:------:|
-| `username`   | `string` | desired `username`  of the new user  | required |    
-| `email`   | `string` | desired `email`  of the new user  | required, unique | 
-| `phoneNumber`   | `string` | `phoneNumber`  of the new user  | required |    
-| `firstName`   | `string` | `firstName`  of the new user  | required |    
-| `lastName`   | `string` | `lastName`  of the new user  | required |    
-| `address1`   | `string` | `address1`  of the new user  | required |    
-| `address2`   | `string` | `address2`  of the new user  | optional |    
-| `city`   | `string` | `city`  of the new user  | required |    
-| `state`   | `string` | `state`  of the new user  | required |    
-| `zip`   | `integer` | `zip`  of the new user  | required |    
-| `password`   | `string` | `password`  of the new user  | required |    
-| `confirmPassword`   | `string` | `password` of the new user| required, same as `password` |    
-
-**Returns**
-
-Returns a [current user object](#current-user-object) if successful and sets an HTTP-only auth cookie. Returns an error if unsuccessful.
-
-***
-
 ## Log Out
 
 Logs out the current user, requires authentication with cookie
@@ -81,19 +73,15 @@ Returns a success message successful and removes an HTTP-only auth cookie. Retur
 
 ***
 
-## Retrieve Single User
+## Validates a user.
 
-`GET /api/users/:id`
+Validates the current user is the validated user.
 
-**Path Parameters**
-
-| Parameter      | Type   | Description               | Notes |
-|:---------------|:------:|:-------------------------:|:------:|
-| `id`   | `ID` | `id` of the user | required |    
+`GET /api/session`
 
 **Returns**
 
-Returns a [user object](#user-object) if successful. Returns an error if unsuccessful.
+Returns a user object if successful. Returns an empty response if unsuccessful.
 
 ***
 
@@ -103,7 +91,6 @@ Endpoints for the `Listings` resource:
 
 * ### [Retrieve All Listings](#retrieve-all-listings) - `GET /api/listings`
 * ### [Retrieve a Single Listing](#retrieve-a-single-listing) - `GET /api/listings/:id`
-* ### [Book a Listing](#book-a-listing) - `GET /api/bookings/:id`
 
 ***
 
@@ -112,15 +99,6 @@ Endpoints for the `Listings` resource:
 Retrieves all listings
 
 `GET /api/listings`
-
-**Query Parameters**
-
-| Parameter      | Type   | Description               | Notes |
-|:---------------|:------:|:-------------------------:|:------:|
-| `limit`   | `integer` | `limit` of how many listings can be retrieved at one time | optional, default of 20, max of 100|    
-| `location`   | `string` | `location` of listings | optional|   
-
-TODO - additional query parameters
 
 **Returns**
 
@@ -144,58 +122,6 @@ Returns a [listing object](#listing-object) if successful. Returns an error if u
 
 ***
 
-# Reviews
-
-Endpoints for the `Reviews` resource:
-
-* ### [Create a Review](#create-a-review) - `POST /api/listings/:id/reviews`
-* ### [Edit a Review](#edit-a-review) - `PUT /api/listings/:id/reviews`
-* ### [Delete a Review](#delete-a-review) - `DELETE /api/listings/:id/reviews`
-
-***
-
-## Create a Review
-
-`POST /api/listings/:id/reviews`
-
-**Path Parameters**
-
-| Parameter      | Type   | Description               | Notes |
-|:---------------|:------:|:-------------------------:|:------:|
-| `id`   | `ID` | `id` of the listing to review| required |    
-
-**Returns**
-
-Returns the listing reviewed as a [listing object](#listing-object) if successful. Returns an error if unsuccessful.
-
-***
-
-## Edit a Review
-
-`PUT /api/listings/:id/reviews`
-
-**Path Parameters**
-
-| Parameter      | Type   | Description               | Notes |
-|:---------------|:------:|:-------------------------:|:------:|
-| `id`   | `ID` | `id` of the listing to review| required |    
-
-**Returns**
-
-Returns the listing reviewed as a [listing object](#listing-object) if successful. Returns an error if unsuccessful.
-
-***
-
-## Delete a Review
-
-`DELETE /api/listings/:id/reviews`
-
-**Returns**
-
-Returns a success message successful and removes an HTTP-only auth cookie. Returns an error if unsuccessful.
-
-***
-
 # Bookings
 
 Endpoints for the `Bookings` resource:
@@ -204,7 +130,8 @@ Endpoints for the `Bookings` resource:
 * ### [Retrieve a Single Booking](#retrieve-a-single-booking) - `GET /api/bookings/:id`
 * ### [Create a Booking](#create-a-booking) - `POST /api/listings/:id/bookings`
 * ### [Edit a Booking](#edit-a-booking) - `PUT /api/bookings/:id`
-* ### [Delete a Booking](#delete-a-booking) - `DELETE /api/bookings/:id
+* ### [Confirm a Booking](#confirm-a-booking) - 'PUT /api/bookings/:id/confirm'
+* ### [Delete a Booking](#delete-a-booking) - `Patch /api/bookings/:id'
 
 ***
 
@@ -244,7 +171,7 @@ Returns a [booking object](#booking-object) if successful. Returns an error if u
 
 | Parameter      | Type   | Description                    | Notes    |
 |:---------------|:------:|:------------------------------:|:--------:|
-| `id`           | `ID`   | `id` of the listing to book| required |    
+| `id`           | `ID`   | `id` of the listing to book    | required |    
 
 **Returns**
 
@@ -268,9 +195,33 @@ Returns a [booking object](#booking-object) if successful. Returns an error if u
 
 ***
 
+## Confirm a Booking
+
+`PUT /api/bookings/:id/confirm`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description                    | Notes    |
+|:---------------|:------:|:------------------------------:|:--------:|
+| `id`           | `ID`   | `id` of the booking to edit    | required |    
+
+**Returns**
+
+Returns a [booking object](#booking-object) if successful. Returns an error if unsuccessful.
+
+***
+
+
 ## Delete a Booking
 
-`DELETE /api/bookings/:id`
+`PATCH /api/bookings/:id`
+
+**Path Parameters**
+
+| Parameter      | Type   | Description                    | Notes    |
+|:---------------|:------:|:------------------------------:|:--------:|
+| `id`           | `ID`   | `id` of the booking to edit    | required |    
+
 
 **Returns**
 
@@ -319,7 +270,6 @@ Returns a success message if successful. Returns an error if unsuccessful.
   "createdAt": "2020-10-18T20:26:34.256Z",
   "updatedAt": "2020-10-18T20:26:34.256Z",
   "pricePerDay": 5000,
-  "pricePerWeek": 15000,
   "isAvailable": true,
   "latitude": 51.505,
   "longitude": -0.09,
@@ -334,9 +284,7 @@ Returns a success message if successful. Returns an error if unsuccessful.
   "listingBikePicture": [
     {
       "PictureId": 1,
-    },
-    {
-      "PictureId": 3,
+      "url": https://s14761.pcdn.co/wp-content/uploads/sites/3/2019/07/Trek-Domane-SLR-Project-One-MY-2020-Endurance-All-Road-Bike-Rennrad-Test-Review-061-980x653.jpg"
     }
   ],
   "reviews": [
