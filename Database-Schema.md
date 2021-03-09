@@ -10,20 +10,11 @@ Schema for PostgresQL using Sequelize ORM
 | `hashedPassword`  | varchar(20) | not null                  |
 | `firstName`       | varchar(50) | not null                  |
 | `lastName`        | varchar(50) | not null                  |
-| `streetAddress1`  | varchar(256) | not null     |
-| `streetAddress2`  | varchar(256) | not null     |
-| `city`            | varchar(256) | not null     |
-| `state`           | varchar(2)   | not null     |
 | `zip`             | integer(5)  | not null     |
+| `phoneNumber`             | string(30)  |      |
+| `profilePictureUrl`             | string(256)  |      |
 | `createdAt`       | datetime    | not null                  |
 | `updatedAt`       | datetime    | not null                  |
-
-- Sequelize `hasMany` `UserInterestSizes` association
-- Sequelize `hasMany` `UserInterestTypes` association
-- Sequelize `hasMany` `UserProfilePictures` association
-- Sequelize `hasMany` `Bookings` association
-- Sequelize `hasMany` `BikeRatings` association
-- Sequelize `hasMany` `Listings` association
 
 ## `Bookings`
 
@@ -41,9 +32,8 @@ Schema for PostgresQL using Sequelize ORM
 
 - `listingId` references `Listings` table
 - `userId` references `Users` table
-- Sequelize `hasOne` `Listings` association
-- Sequelize `hasOne` `Users` association
-- Sequelize `belongsToOne` `BikeRatings` association
+- Sequelize `belongsTo` `Listings` association
+- Sequelize `belongsTo` `Users` association
 
 ## `Listings`
 
@@ -56,8 +46,10 @@ Schema for PostgresQL using Sequelize ORM
 | `brand`           | varchar(50)  | not null                  |
 | `model`           | varchar(50)  | not null                  |
 | `pricePerDay`     | integer     | not null                  |
-| `pricePerWeek`    | integer     | not null                  |
 | `isAvailable`     | boolean     | not null                  |
+| `title`          | varchar(256)     | not null    |
+| `description`          | text     | not null     |
+| `nearestCity`          | varchar(100)     | not null     |
 | `latitude`          | float     | not null    |
 | `longitude`          | float     | not null     |
 | `createdAt`       | datetime    | not null                  |
@@ -67,34 +59,20 @@ Schema for PostgresQL using Sequelize ORM
 - `sizeId` references `BikeSizes` table
 - `ownerId` references `Users` table
 - Sequelize `hasOne` `Users` association
-- Sequelize `hasMany` `BikeTypes` association
-- Sequelize `hasMany` `BikeSizes` association
-
-
-## `User Profile Pictures`
-
-| column name       | data type   | details                   |
-|:------------------|:-----------:|:--------------------------|
-| `id`              | integer     | not null, primary key     |
-| `profilePictureId`| integer     | not null, foreign key     |
-| `userId`          | integer     | not null, foreign key     |
-| `createdAt`       | datetime    | not null                  |
-| `updatedAt`       | datetime    | not null                  |
-
-- `profilePictureId` references `Pictures` table
-- `userId` references `Users` table
-- Sequelize `hasMany` `Pictures` association
-- Sequelize `hasMany` `Users` association
+- Sequelize `belongsTo` `BikeTypes` association
+- Sequelize `belongsTo` `BikeSizes` association
+- Sequelize `belongsToMany` `Pictures` association through ListingBikePictures
 
 ## `Pictures`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
 | `id`              | integer     | not null, primary key     |
+| `url`              | string(256)     | not null, primary key     |
 | `createdAt`       | datetime    | not null                  |
 | `updatedAt`       | datetime    | not null                  |
 
-- Sequelize `belongsToOne` `Users` through 'UserProfilePictures'
+- Sequelize `belongsToMany` `Listings` through 'ListingBikePictures'
 
 ## `Listing Bike Pictures`
 
@@ -108,25 +86,19 @@ Schema for PostgresQL using Sequelize ORM
 
 - `bikePictureId` references `Pictures` table
 - `listingId` references `Listings` table
-- Sequelize `hasMany` `Pictures` association
-- Sequelize `hasMany` `Listings` association
 
-## `User Interest Types`
+## `Bike Types`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
 | `id`              | integer     | not null, primary key     |
-| `userId`          | integer     | not null, foreign key     |
-| `typeId`          | integer     | not null, foreign key     |
+| `type`            | varchar(20) | not null                  |
 | `createdAt`       | datetime    | not null                  |
 | `updatedAt`       | datetime    | not null                  |
 
-- `userId` references `Users` table
-- `typeId` references `BikeTypes` table
-- Sequelize `belongsToMany` `Users` association
-- Sequelize `hasMany` `BikeTypes` association
+- Sequelize `hasMany` `Listings` association
 
-## `Bike Types`
+## `Bike Sizes`
 
 | column name       | data type   | details                   |
 |:------------------|:-----------:|:--------------------------|
@@ -135,49 +107,6 @@ Schema for PostgresQL using Sequelize ORM
 | `createdAt`       | datetime    | not null                  |
 | `updatedAt`       | datetime    | not null                  |
 
-- Sequelize `belongsToMany` `Users` through 'UserInterestTypes'
-- Sequelize `belongsToMany` `Listings` association
+- Sequelize `hasMany` `Listings` association
 
-## `User Interest Sizes`
-
-| column name       | data type   | details                   |
-|:------------------|:-----------:|:--------------------------|
-| `id`              | integer     | not null, primary key     |
-| `userId`          | integer     | not null, foreign key     |
-| `sizeId`          | integer     | not null, foreign key     |
-| `createdAt`       | datetime    | not null                  |
-| `updatedAt`       | datetime    | not null                  |
-
-- `userId` references `Users` table
-- `sizeId` references `BikeSizes` table
-- Sequelize `belongsToMany` `Users` association
-- Sequelize `hasMany` `BikeSizes` association
-
-## `Bike Sizes`
-
-| column name       | data type   | details                   |
-|:------------------|:-----------:|:--------------------------|
-| `id`              | integer     | not null, primary key     |
-| `size`            | varchar(20) | not null                  |
-| `createdAt`       | datetime    | not null                  |
-| `updatedAt`       | datetime    | not null                  |
-
-- Sequelize `belongsToMany` `Users` through 'UserInterestSizes'
-- Sequelize `belongsToMany` `Listings` association
-
-## `Bike Ratings`
-
-| column name       | data type   | details                   |
-|:------------------|:-----------:|:--------------------------|
-| `id`              | integer     | not null, primary key     |
-| `userId`          | integer     | not null, foreign key     |
-| `bookingId`       | integer     | not null, foreign key     |
-| `review`          | text        | not null                  |
-| `stars`           | integer     | not null                  |
-| `createdAt`       | datetime    | not null                  |
-| `updatedAt`       | datetime    | not null                  |
-
-- `userId` references `Users` table
-- `sizeId` references `Bookings` table
-- Sequelize `hasMany` `Users` association
-- Sequelize `belongsToMany` `Bookings` association
+![image](https://github.com/percist/Bike-Around/blob/master/Bike-Around-DB-Schema.png)
