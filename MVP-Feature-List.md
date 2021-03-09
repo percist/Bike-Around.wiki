@@ -4,11 +4,12 @@ Minimum Viable Product Feature List
 
 * Hosted on a live link that never sleeps
 
-## 2. New account creation, login, and guest/demo login
+### User Authentication
 
-* Users can sign up, sign in, log out
-* Users can use a demo login to try the site
-* Users can't use certain features without logging in
+- Session-based user authentication
+- Users can Signup, login, and logout
+- Users must be authenticated to access features such as creating bookings
+- Demo User
 
 ## 3. Dashboard and Profile
 
@@ -19,7 +20,7 @@ Minimum Viable Product Feature List
 
 * All users can browse listings
 * All users can use a search bar to filter listings displayed
-* Logged in users can check availability of a listing for specific dates
+* Logged in users can check the availability of a listing for specific dates
 
 ## 4. Bookings
 
