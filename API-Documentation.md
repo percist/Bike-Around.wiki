@@ -130,8 +130,8 @@ Endpoints for the `Bookings` resource:
 * ### [Retrieve a Single Booking](#retrieve-a-single-booking) - `GET /api/bookings/:id`
 * ### [Create a Booking](#create-a-booking) - `POST /api/listings/:id/bookings`
 * ### [Edit a Booking](#edit-a-booking) - `PUT /api/bookings/:id`
-* ### [Confirm a Booking](#confirm-a-booking) - 'PUT /api/bookings/:id/confirm'
-* ### [Delete a Booking](#delete-a-booking) - `Patch /api/bookings/:id'
+* ### [Confirm a Booking](#confirm-a-booking) - `PUT /api/bookings/:id/confirm`
+* ### [Delete a Booking](#delete-a-booking) - `Patch /api/bookings/:id`
 
 ***
 
